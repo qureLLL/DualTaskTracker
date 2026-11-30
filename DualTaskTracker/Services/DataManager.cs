@@ -27,19 +27,30 @@ namespace DualTaskTracker.Services
                 try
                 {
                     string json = File.ReadAllText(_filePath);
+                    if (string.IsNullOrWhiteSpace(json))
+                    {
+                        ResetToDefaultData();
+                        return;
+                    }
                     Data = JsonSerializer.Deserialize<AppData>(json) ?? new AppData();
                 }
                 catch
                 {
-                    Data = new AppData();
+                    try { File.Copy(_filePath, $"{_filePath}.bak", true); } catch { }
+                    ResetToDefaultData();
                 }
             }
             else
             {
-                Data = new AppData();
-                SeedInitialData();
-                SaveData();
+                ResetToDefaultData();
             }
+        }
+
+        private void ResetToDefaultData()
+        {
+            Data = new AppData();
+            SeedInitialData();
+            SaveData();
         }
 
         public void SaveData()
