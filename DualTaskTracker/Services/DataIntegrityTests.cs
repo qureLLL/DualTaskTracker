@@ -10,7 +10,8 @@ namespace DualTaskTracker.Services
             bool t1 = TestAddTaskValidation(dataManager);
             bool t2 = TestPriorityAssignment(dataManager);
             bool t3 = TestStatisticsCalculation(dataManager);
-            return t1 && t2 && t3;
+            bool t4 = TestSpecialCharactersAndLength(dataManager);
+            return t1 && t2 && t3 && t4;
         }
 
         private static bool TestAddTaskValidation(DataManager dm)
@@ -34,6 +35,16 @@ namespace DualTaskTracker.Services
         {
             var stats = dm.GetStatistics();
             return stats.TotalTasks >= 0 && stats.OverallPercent >= 0 && stats.OverallPercent <= 100;
+        }
+
+        public static bool TestSpecialCharactersAndLength(DataManager dm)
+        {
+            string specialTitle = "Test <script>alert('xss')</script> & \"quotes\" — 100% 👍";
+            dm.AddTask(specialTitle, TaskOwner.Shared, TaskPriority.High);
+            var task = dm.Data.Tasks.Find(t => t.Title == specialTitle);
+            bool found = task != null && task.Owner == TaskOwner.Shared;
+            if (task != null) dm.RemoveTask(task.Id);
+            return found;
         }
     }
 }
