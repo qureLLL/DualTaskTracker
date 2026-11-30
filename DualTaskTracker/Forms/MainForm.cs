@@ -24,10 +24,20 @@ namespace DualTaskTracker.Forms
 
         private void InitializeCustomUi()
         {
+            this.DoubleBuffered = true;
+            SetDoubleBuffered(flpUser1Tasks);
+            SetDoubleBuffered(flpUser2Tasks);
+
             lblCurrentDate.Text = $"Поточна дата: {DateTime.Today:dd.MM.yyyy}";
             grpUser1.Text = $"👤 {_dataManager.Data.User1Name}";
             grpUser2.Text = $"👤 {_dataManager.Data.User2Name}";
             cmbTaskFilter.SelectedIndex = 0;
+        }
+
+        private static void SetDoubleBuffered(Control control)
+        {
+            typeof(Control).GetProperty("DoubleBuffered", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                ?.SetValue(control, true, null);
         }
 
         private TaskFilterState GetCurrentFilter()
