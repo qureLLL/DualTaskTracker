@@ -11,7 +11,8 @@ namespace DualTaskTracker.Services
             bool t2 = TestPriorityAssignment(dataManager);
             bool t3 = TestStatisticsCalculation(dataManager);
             bool t4 = TestSpecialCharactersAndLength(dataManager);
-            return t1 && t2 && t3 && t4;
+            bool t5 = TestCompleteAllTasks(dataManager);
+            return t1 && t2 && t3 && t4 && t5;
         }
 
         private static bool TestAddTaskValidation(DataManager dm)
@@ -45,6 +46,17 @@ namespace DualTaskTracker.Services
             bool found = task != null && task.Owner == TaskOwner.Shared;
             if (task != null) dm.RemoveTask(task.Id);
             return found;
+        }
+
+        public static bool TestCompleteAllTasks(DataManager dm)
+        {
+            string title = $"Test_CompleteAll_{Guid.NewGuid():N}";
+            dm.AddTask(title, TaskOwner.User1);
+            dm.CompleteAllTasks();
+            var task = dm.Data.Tasks.Find(t => t.Title == title);
+            bool passed = task != null && task.IsCompleted;
+            if (task != null) dm.RemoveTask(task.Id);
+            return passed;
         }
     }
 }

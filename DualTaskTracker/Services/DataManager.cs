@@ -107,6 +107,15 @@ namespace DualTaskTracker.Services
             SaveData();
         }
 
+        public void CompleteAllTasks()
+        {
+            foreach (var task in Data.Tasks)
+            {
+                task.IsCompleted = true;
+            }
+            SaveData();
+        }
+
         public IEnumerable<TaskItem> GetFilteredTasks(TaskOwner owner, TaskFilterState filter)
         {
             var query = Data.Tasks.Where(t => t.Owner == owner || t.Owner == TaskOwner.Shared);
