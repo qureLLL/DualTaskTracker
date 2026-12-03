@@ -238,7 +238,9 @@ namespace DualTaskTracker.Forms
 
         private void btnCompleteAll_Click(object? sender, EventArgs e)
         {
-            MessageBox.Show("Кнопка готова, очікується підключення бекенд-логіки CompleteAllTasks().", "UI Подія", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (_dataManager.Data.Tasks.Count == 0) return;
+            _dataManager.CompleteAllTasks();
+            RenderTasks();
         }
     }
 }
