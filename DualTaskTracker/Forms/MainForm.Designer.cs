@@ -31,6 +31,7 @@ namespace DualTaskTracker.Forms
             this.lblUser2Progress = new System.Windows.Forms.Label();
             this.pbUser2 = new System.Windows.Forms.ProgressBar();
             this.lblOverallStats = new System.Windows.Forms.Label();
+            this.btnCompleteAll = new System.Windows.Forms.Button();
             this.grpUser1 = new System.Windows.Forms.GroupBox();
             this.flpUser1Tasks = new System.Windows.Forms.FlowLayoutPanel();
             this.grpUser2 = new System.Windows.Forms.GroupBox();
@@ -161,6 +162,7 @@ namespace DualTaskTracker.Forms
             this.grpProgress.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.grpProgress.BackColor = System.Drawing.Color.White;
+            this.grpProgress.Controls.Add(this.btnCompleteAll);
             this.grpProgress.Controls.Add(this.lblOverallStats);
             this.grpProgress.Controls.Add(this.lblUser1Progress);
             this.grpProgress.Controls.Add(this.pbUser1);
@@ -209,6 +211,20 @@ namespace DualTaskTracker.Forms
             this.lblOverallStats.Size = new System.Drawing.Size(420, 17);
             this.lblOverallStats.TabIndex = 4;
             this.lblOverallStats.Text = "📊 Загальний прогрес команди: 0 з 0 (0%)";
+
+            this.btnCompleteAll.BackColor = System.Drawing.Color.FromArgb(99, 102, 241);
+            this.btnCompleteAll.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCompleteAll.FlatAppearance.BorderSize = 0;
+            this.btnCompleteAll.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCompleteAll.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.btnCompleteAll.ForeColor = System.Drawing.Color.White;
+            this.btnCompleteAll.Location = new System.Drawing.Point(640, 82);
+            this.btnCompleteAll.Name = "btnCompleteAll";
+            this.btnCompleteAll.Size = new System.Drawing.Size(160, 27);
+            this.btnCompleteAll.TabIndex = 5;
+            this.btnCompleteAll.Text = "☑️ Виконати всі";
+            this.btnCompleteAll.UseVisualStyleBackColor = false;
+            this.btnCompleteAll.Click += new System.EventHandler(this.btnCompleteAll_Click);
 
             this.grpUser1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
@@ -294,6 +310,7 @@ namespace DualTaskTracker.Forms
         private System.Windows.Forms.Label lblUser2Progress;
         private System.Windows.Forms.ProgressBar pbUser2;
         private System.Windows.Forms.Label lblOverallStats;
+        private System.Windows.Forms.Button btnCompleteAll;
         private System.Windows.Forms.GroupBox grpUser1;
         private System.Windows.Forms.FlowLayoutPanel flpUser1Tasks;
         private System.Windows.Forms.GroupBox grpUser2;
